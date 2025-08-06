@@ -1,0 +1,30 @@
+
+services:
+  web:
+    build: .
+    container_name: pastapi-docker
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./app:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db  
+    env_file:
+      - .env
+
+  db:
+    image: postgres:latest
+    container_name: pastapi-postgresdb
+    restart: always
+    volumes:
+      - pgdata-fastAPI:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+  
+volumes:
+  pgdata-fastAPI:

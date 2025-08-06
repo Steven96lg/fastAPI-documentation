@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.cache/
+coverage.xml
+htmlcov/
+
+# Env
+.env
+*.env
+venv/
+.venv/
+
+# Logs
+*.log
+
+# Editor configs
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Docker
+*.pid
